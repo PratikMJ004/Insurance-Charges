@@ -1,0 +1,2873 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\begin_preamble
+\fancyhead[L]{Pratik}       
+\fancyhead[R]{Smoking, BMI, and your Walllet}      
+            
+\end_preamble
+\use_default_options true
+\begin_modules
+customHeadersFooters
+knitr
+\end_modules
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding auto
+\fontencoding global
+\font_roman "times" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family rmdefault
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize 12
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_minted 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 0.25in
+\topmargin 0.75in
+\rightmargin 0.25in
+\bottommargin 0.5in
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\bullet 0 2 29 -1
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Left Header
+Pratik Majumdar
+\end_layout
+
+\begin_layout Right Header
+Smoking, BMI, and your Wallet.
+\end_layout
+
+\begin_layout Title
+Smoking, BMI, and your Wallet.
+\end_layout
+
+\begin_layout Author
+Pratik Majumdar.
+\end_layout
+
+\begin_layout Date
+August, 2025
+\end_layout
+
+\begin_layout Abstract
+This analysis investigates the factors influencing the medical insurance
+ charges using a dataset of 1,338 patients containg demographic information,
+ lifestyle attributes and health metrics, including Age,Sex, Number of children,
+ Smoking status, BMI, Region of Residence, and corresponding Insurance Cost.
+ The objective was to identify significant determinants of insurance charges
+ and explore predictive modeling approaches.
+ Data preprocessing included handling missing values, encoding categorical
+ variables, and exploratory data analysis to uncover trends and correlations.
+ Regression techniques were applied to quantify the impact of each factor,
+ with particular focus on the roles of smoking and BMI.
+ However, results indicate that smoking status, BMI, and age are the most
+ substantial predictors of higher insurance costs, followed by number of
+ children and region of the patient, while other factors showed little or
+ no influence.
+ These findings provide valuable insights for insurance pricing strategies
+ and highlight the importance of health-related behaviors in managing medical
+ expenditure risk.
+\end_layout
+
+\begin_layout Section*
+Objective:
+\end_layout
+
+\begin_layout Standard
+The primary motive behind this analysis was to have an in-depth statistical
+ analysis of the 1,338 patients across the country and to find the determinants
+ of their insurance charges.
+ Through this analysis certain key questions were tried to be answered such
+ as,
+\end_layout
+
+\begin_layout Itemize
+How does Insurance charge vary across Sex of the patients with respect to
+ their smoking status?
+\end_layout
+
+\begin_layout Itemize
+Variability of Insurance charges, by the region of the patient belonging.
+\end_layout
+
+\begin_layout Itemize
+How does BMI and Age of patients affect the Insurance Charges, in respect
+ to their smoking status?
+\end_layout
+
+\begin_layout Itemize
+If there is any relationship between having a certain number of children
+ and the Insurance charges, under the scenario of Parent's smoking status?
+\end_layout
+
+\begin_layout Standard
+These questions were aimed to be both visually observed and statistically
+ tested for their significance.
+ In addition to that important factors affecting the Insurance charges was
+ targeted to be obtained for predictive analysis.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section*
+Data Attributes:
+\end_layout
+
+\begin_layout Standard
+A well ordered dataset containing the information about 1,338 patients was
+ used for this project, a short description of them is given below as follows,
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Age
+\series default
+: This contained the age of the patients, registered for the study,
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Sex
+\series default
+: This variable accounted for the sex of those corresponding patients,
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+BMI: 
+\series default
+This accounted for the Body-Mass Index of the patients,
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Children
+\series default
+: This contained the number of children undertaking by each of 1,338 patients,
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Smoker
+\series default
+: Indicator variable, representing the smoking status of the patients,
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Region
+\series default
+: This variable registered the regions of the country, the patients belonged
+ from,
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Charges
+\series default
+: Variable mentioning the Insurance Charges(in $) of each of the 1,338 patients.
+\end_layout
+
+\begin_layout Standard
+A quick summary of all the numerical variables, their distributions, and
+ some tables of all the character/factor variables are given as below:
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE,fig.height=4.5,fig.width=7>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+options(warn=-1)
+\end_layout
+
+\begin_layout Plain Layout
+
+require(Hmisc) 
+\end_layout
+
+\begin_layout Plain Layout
+
+require(lmtest) 
+\end_layout
+
+\begin_layout Plain Layout
+
+require(skedastic) 
+\end_layout
+
+\begin_layout Plain Layout
+
+require(olsrr) 
+\end_layout
+
+\begin_layout Plain Layout
+
+require(tidyverse) 
+\end_layout
+
+\begin_layout Plain Layout
+
+require(car) 
+\end_layout
+
+\begin_layout Plain Layout
+
+require(ggridges) 
+\end_layout
+
+\begin_layout Plain Layout
+
+require(ggthemes) 
+\end_layout
+
+\begin_layout Plain Layout
+
+library(leaps) 
+\end_layout
+
+\begin_layout Plain Layout
+
+require(caret) 
+\end_layout
+
+\begin_layout Plain Layout
+
+require(dplyr) 
+\end_layout
+
+\begin_layout Plain Layout
+
+require(predtools) 
+\end_layout
+
+\begin_layout Plain Layout
+
+require(probably)
+\end_layout
+
+\begin_layout Plain Layout
+
+dat=read.csv("C:/Users/User/OneDrive/Desktop/Public Health Datasets/insurance.csv"
+,header=T,sep=",") 
+\end_layout
+
+\begin_layout Plain Layout
+
+attach(dat)
+\end_layout
+
+\begin_layout Plain Layout
+
+summary(dat) 
+\end_layout
+
+\begin_layout Plain Layout
+
+table(sex) 
+\end_layout
+
+\begin_layout Plain Layout
+
+table(smoker) 
+\end_layout
+
+\begin_layout Plain Layout
+
+table(region)
+\end_layout
+
+\begin_layout Plain Layout
+
+ndat=dat%>%select(age,bmi,children,charges) 
+\end_layout
+
+\begin_layout Plain Layout
+
+hist.data.frame(ndat)
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection*
+Key Points: 
+\series medium
+From the above summary, histograms and the tables we see that,
+\end_layout
+
+\begin_layout Itemize
+Patients with wide spectrum of age was put into the study, and 
+\series bold
+majority of them being below 20
+\series default
+, as can be seen from the histogram of the Age variable.
+\end_layout
+
+\begin_layout Itemize
+SImilar to age, patients' BMI had a range from 
+\series bold
+as low as 15.96 to as high as 53.13
+\series default
+, averaging at about 30.66, however the distribution seemed symmetric about
+ the mean, (more on this soon.)
+\end_layout
+
+\begin_layout Itemize
+Many parents, had little to no children, as a result the 
+\series bold
+number of children undertaking averaged to only 1.095
+\series default
+, and very few had 3 or more children, as can bee seen in the plot.
+\end_layout
+
+\begin_layout Itemize
+Insurance charges went from being as
+\series bold
+ low as $1,122
+\series default
+ to as 
+\series bold
+high as $63,770
+\series default
+, with an average of 13,270.
+ However it can be seen that most of the insurance charges were towards
+ the lower spectrum with very few being on the higher end.
+\end_layout
+
+\begin_layout Itemize
+We had nearly equal number of male and female registered for this study,
+ also almost every region had equal number of patients registered.
+\end_layout
+
+\begin_layout Itemize
+There was huge number of Non-Smokers in the study, as compared to Smokers,
+ 
+\end_layout
+
+\begin_layout Standard
+we also saw that, after classifying BMI into standered categories,
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+bmi_c=ifelse(bmi<18.5,"UW", 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	ifelse(bmi>=18.5 & bmi<=25,"N", 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	ifelse(bmi>=25 & bmi<=30,"OW", 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	ifelse(bmi>30,"OB",NA)))) 
+\end_layout
+
+\begin_layout Plain Layout
+
+bmi_c=as.factor(bmi_c) 
+\end_layout
+
+\begin_layout Plain Layout
+
+tb=table(bmi_c) 
+\end_layout
+
+\begin_layout Plain Layout
+
+round(100*prop.table(tb),digits=2) 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+About 
+\series bold
+52.69%
+\series default
+ of the registered patients were classified as 
+\series bold
+Obese
+\series default
+, 
+\series bold
+28.85%
+\series default
+ being 
+\series bold
+Over-Weight
+\series default
+, 
+\series bold
+16.97%
+\series default
+ of them being 
+\series bold
+Normal
+\series default
+, and a tiny proportion of 
+\series bold
+1.49%
+\series default
+ of the patients being 
+\series bold
+Under-Weight
+\series default
+.
+\end_layout
+
+\begin_layout Section*
+Exploratory Data Analysis.
+\end_layout
+
+\begin_layout Standard
+Now, using visuals and Statistical tests, we move on to answer some of our
+ questions as described earlier.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE,fig.height=5,fig.width=7>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+Smoke=factor(smoker) 
+\end_layout
+
+\begin_layout Plain Layout
+
+ggplot(dat,aes(factor(sex),(charges),fill=Smoke))+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	geom_boxplot()+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	xlab("")+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	ylab("Charges of Insurance(in $)")+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	ggtitle("Charges of Insurance between Sex being either smoker or non-smoker")
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Clearly, we can see that there is a stark difference in the Insurance charges
+ between male and female, under the scenario of being a smoker or not, so
+ to account for this variability we perform Levene Test, and see that, for
+ difference in sex,
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+leveneTest(charges~sex) 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+the charges of Insurance varies significantly (since P-value<0.05, hence
+ reject null hypothesis of Homogeneity), and for the status of Smoking,
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+leveneTest(charges~smoker)
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+there is again a statistically significant variability in the charges (since
+ P-value<0.05, hence reject null hypothesis of Homogeneity).
+\end_layout
+
+\begin_layout Standard
+Furthermore we inquisitively look for any association between the Sex of
+ Patients and their smoking status using Chi-square test of independence,
+ and find that,
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+tab=table(Sex=sex,Smoking=smoker)
+\end_layout
+
+\begin_layout Plain Layout
+
+round(100*prop.table(tab),digits=2)
+\end_layout
+
+\begin_layout Plain Layout
+
+chisq.test(sex,smoker)
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+there is a statistical evidence for us to accept that, Smoking status and
+ Sex of patients are indeed associated (since P-value<0.05, hence reject
+ null hypothesis of Independence).
+\end_layout
+
+\begin_layout Standard
+Next, we investigate into the variability of Insurance charges across 4
+ regions of the country and see that,
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE,fig.height=5,fig.width=7>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+Region=factor(region) 
+\end_layout
+
+\begin_layout Plain Layout
+
+ggplot(dat,aes(charges,Region,fill=Region))+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	ggtitle("Charge of Insurance across Regions")+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	geom_density_ridges(jittered_points=TRUE, 				  
+\end_layout
+
+\begin_layout Plain Layout
+
+						position=position_points_jitter(height=0), 				  
+\end_layout
+
+\begin_layout Plain Layout
+
+						point_shape="|",point_size=3, 				  
+\end_layout
+
+\begin_layout Plain Layout
+
+						point_alpha=1,alpha=0.7)+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	xlab("Charge of Insurance(in $)")+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	ylab("Different Regions") 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+interestingly, all the 4 regions have patients whose Insurance charges are
+ on the lower spectrum, however patients majorly belonging from Southwest
+ and Southeast, and partly from Northeast do contribute to the higher end
+ of charges.
+ Thus, in order to confirm our belief, we again take help of the Levene
+ Test, and see that,
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+leveneTest(charges~region)
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Since the P-value<0.05, hence we reject the null hypothesis, and our belief
+ of Homogeneity, meaning across the 4 regions of the country there is statistica
+lly significant variablity in the insurance prices.
+ Additionally, we were also interested to see that whether there is any
+ relationship between being a smoker and coming from a particular region,
+ after performing Chi-Square test of Independence, we found that,
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+tab=table(Region=region,Smoking=smoker)
+\end_layout
+
+\begin_layout Plain Layout
+
+round(100*prop.table(tab),digits=2)
+\end_layout
+
+\begin_layout Plain Layout
+
+chisq.test(region,smoker)
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+since P-value>0.05, we faul to reject the null hypothesis, and accept that(due
+ to lack of enough evidence) Smoking status and belonging to any particular
+ region was perhaps independent.
+\end_layout
+
+\begin_layout Standard
+Moving on, we were also interested to see how Age, BMI as well as status
+ of Smoking altogether contribute towards the changes in Insurance charges,
+ and lo behold, we found that,
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE,fig.height=5,fig.width=11>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+Charge=ifelse(charges<=20000,"$0-$20,000", 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	   ifelse(charges>20000 & charges<=40000,"$20,000-$40,000", 	
+\end_layout
+
+\begin_layout Plain Layout
+
+		ifelse(charges>40000 & charges<=60000,"$40,000-$60,000", 
+\end_layout
+
+\begin_layout Plain Layout
+
+		ifelse(charges>60000,"$60,000 & Above",NA)))) 
+\end_layout
+
+\begin_layout Plain Layout
+
+Charge=as.factor(Charge) 
+\end_layout
+
+\begin_layout Plain Layout
+
+ggplot(data=dat,aes(bmi,age))+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+		xlab("BMI")+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+		ylab("Age of Patients")+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+		ggtitle("Charge of Insurance across Age and BMI of patients")+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+		geom_point(aes(size=Smoke,col=Charge))+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+		theme_economist()
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+People who were aged 20-40, and had BMI 
+\begin_inset Formula $\leq$
+\end_inset
+
+ 30, despite being Smoker, had Insurance charges in the range of 0-$20,000,
+ moreover, this range of Insurance charges was most commonly paid by Non-Smokers
+ across all ages,a nd BMI levels.
+\end_layout
+
+\begin_layout Enumerate
+The insurance range of $20,000-$40,000 was most commonly availed by people
+ whose BMI ranged in between 20-40, and aged from 20-60, and nearly every
+ one of them being a smoker.
+\end_layout
+
+\begin_layout Enumerate
+The insurance plan of $40,000-$60,000 was most commonly paid by those, whose
+ BMI 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 30, and majorly aging from 30 and above, mostly being smoker,
+\end_layout
+
+\begin_layout Enumerate
+The number of people paying $60,000 and above in insurance was scarce, however
+ they were indeed smokers, aged 40 and above, and had BMI 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 30.
+\end_layout
+
+\begin_layout Standard
+Prior to model evaluation, we also wanted to look into how the undertaking
+ of child by the patients, afects their insurance charges, both under the
+ scenario of their smoking status, and we saw that,
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE,fig.height=4.5,fig.width=10>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+Sex=factor(sex) 
+\end_layout
+
+\begin_layout Plain Layout
+
+ggplot(dat,aes(children,charges,col=Sex))+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	geom_point(size=3)+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	xlab("No.
+ of Children undertaking")+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	ylab("Insurance Charges(in $)")+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	ggtitle("Relationship between having Children and Insurance charges by
+ Parents being Smoker or Non-smoker")+ 	
+\end_layout
+
+\begin_layout Plain Layout
+
+	facet_grid(.~smoker) 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This graph gave us the overall picutre of the parent's smoking status, their
+ sex, and the number of children they had, clearly the parents with positive
+ smoking status paid more in insurance than the other, however it also made
+ us question about what proportion of parents being either male or female,
+ with regard to their smoking status, had how many children? and was there
+ any association between having a particular number of children and being
+ a smoker? To answer these questions, we obtained a table showing proportion
+ of each, and likewise performed Chi-Square test, to detect association,
+ and our findings are as follows,
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+tab=table(Sex=sex,Smoking=smoker,Children=children)
+\end_layout
+
+\begin_layout Plain Layout
+
+round(100*prop.table(tab,margin=1),digits=2)
+\end_layout
+
+\begin_layout Plain Layout
+
+chisq.test(children,smoker)
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Consistently, it can be seen that, Women with negative smoking status, and
+ Male with positive smoking status had about 0-4 children, and More men
+ with negative smoking status and Women with positve smoking status had
+ about 5 children.
+ Since the P-value of the Chi-Square test was >0.05, we fail to reject the
+ null hypothesis, and hence do not have enough evidence to account for the
+ association between having a particular number of children and being a
+ smoker.
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section*
+Predictive Analysis
+\end_layout
+
+\begin_layout Standard
+For the purpose of future prediction, first we split the entire dataset
+ of 1,338 patients into training and testing data.
+ The training data shall comprise of about 70% of the values, and the test
+ data containing the remainder.Then, we shall consider the statistical evaluation
+ of 3 models in particular, upon the training data and try to see which
+ among them can explain the error variability efficiently on the test data,
+ with reduced RMSE (Root Mean Square Error), and reduced MAE (Mean Absolute
+ Error).
+ Following, we have our three models as,
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\size large
+Model 1: (Full Model)
+\begin_inset Formula 
+\[
+Charges=\beta_{10}+\beta_{11}\times Age+\beta_{12}\times Sex+\beta_{13}\times BMI+\beta_{14}\times Children+\beta_{15}\times Smoker+\beta_{16}\times Region+\epsilon_{1}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\size large
+Model 2: 
+\begin_inset Formula 
+\[
+Charges=\beta_{20}+\beta_{21}\times Age+\beta_{22}\times BMI+\beta_{23}\times Children+\beta_{24}\times Smoker+\beta_{25}\times Region+\epsilon_{2}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\size large
+Model 3: 
+\begin_inset Formula 
+\[
+Charges=\beta_{30}+\beta_{31}\times Age+\beta_{32}\times BMI+\beta_{33}\times Smoker+\epsilon_{3}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Now, we fit a regression line to the data, using the three models separately.
+ We shall do the fitting by the 
+\series bold
+Ordinary Least Square 
+\series default
+(OLS) method, and subsequently use lm() function in R, to cater the computations.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+d1=dat[1:937,] #Train 
+\end_layout
+
+\begin_layout Plain Layout
+
+d2=dat[938:1338,]  #test 
+\end_layout
+
+\begin_layout Plain Layout
+
+mod1=lm(charges~age+sex+bmi+children+smoker+region,data=d1) 
+\end_layout
+
+\begin_layout Plain Layout
+
+summary(mod1) 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+From the Full model, we draw the following interpretations,
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Multiple R-Squared
+\series default
+: 0.7608, i.e about 76.06% of the variability in the Insurance charges, was
+ explained by the model, nder training data set.
+ Additionally, the Adjusted R-squared, after adjusting the penalty due to
+ unnecessary variables, return that 75.85% of the variability was explained
+ by the model.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+F-Statistic: 368.5, P-value < 
+\begin_inset Formula $2.2e^{-16}$
+\end_inset
+
+
+\series default
+, suggest that the model was statistically significant at 5% level.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Intercept: -11925.90, P-value < 
+\begin_inset Formula $2e^{-16}$
+\end_inset
+
+, 
+\series default
+suggest the expected Insurance charges, keeping all the predictors 0, which
+ however in this scenario seems to be unfavourable.
+ (Since the intercept is statistically significant, and no such evidence
+ from literature was obtained, we sought to keep it.)
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Age
+\series default
+: 258.92, P-value < 
+\series bold
+
+\begin_inset Formula $2e^{-16}$
+\end_inset
+
+ 
+\series default
+(statistically significant at 5%)
+\series bold
+, 
+\series default
+suggest the expected increase in the insurance charges, when Age is increased
+ by 1 unit.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Sexmale
+\series default
+: -397.71, P-value=0.30672 > 0.05 (statistically insignificant from 0 at 5%),
+ suggest that on an average Male patients paid $397.71 less in insurance
+ charges, as compared to females.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+BMI
+\series default
+: 340.78, P-value < 
+\series bold
+
+\begin_inset Formula $2e^{-16}$
+\end_inset
+
+ 
+\series default
+(statistically significant at 5%)
+\series bold
+, 
+\series default
+suggest the expected increase in the Insurance charges for an unit increase
+ in the BMI level of the patients.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Children
+\series default
+: 434.99, P-value = 0.00781 (statistically significant at 5%), suggest that
+ for an unit increase in the number of chidren undertaken, Insurance charges
+ increase by $434.99.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Smokeryes
+\series default
+: 24069.08, P-value < 
+\begin_inset Formula $2e^{-16}$
+\end_inset
+
+ (statistically significant at 5%), suggest that patients who are smokers,
+ pay $24,069.08 more in Insurance, as compared to Non-Smokers.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+RegionNorthwest
+\series default
+: -520.73, P-value = 0.35493 (statistically insignificant from 0 at 5%), suggest
+ that patients coming from Northwest region of the country are expected
+ to pay $520.73 less in insurance charges, as compared to those belonging
+ from Northeast.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+RegionSoutheast
+\series default
+: -1254.42, P-value = 0.02324 (statistically significant at 5%), tells that
+ patients coming from Southeast region of the country are expected to pay
+ $1,254.42 less in insurance charges, as compared to those belonging from
+ Northeast.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+RegionSouthwest
+\series default
+: -1148.63, P-value = 0.03810 (statistically significant at 5%), tells that
+ patients coming from Southwest region of the country are expected to pay
+ $1,148.63 less in insurance charges, as compared to those belonging from
+ Northeast.
+\end_layout
+
+\begin_layout Standard
+For Model 2, we again have the following Summary table, and its interpretations,
+ as follows,
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+d1=dat[1:937,] #Train 
+\end_layout
+
+\begin_layout Plain Layout
+
+d2=dat[938:1338,]  #test 
+\end_layout
+
+\begin_layout Plain Layout
+
+mod2=lm(charges~age+bmi+children+smoker+region,data=d1) 
+\end_layout
+
+\begin_layout Plain Layout
+
+summary(mod2) 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Multiple R-Squared
+\series default
+: 0.7603, i.e about 76.03% of the variability in the Insurance charges, was
+ explained by the model, nder training data set.
+ Additionally, the Adjusted R-squared, after adjusting the penalty due to
+ unnecessary variables, return that 75.85% of the variability was explained
+ by the model.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+F-Statistic: 421, P-value < 
+\begin_inset Formula $2.2e^{-16}$
+\end_inset
+
+
+\series default
+, suggest that the model was statistically significant at 5% level.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Intercept: -12114.57, P-value < 
+\begin_inset Formula $2e^{-16}$
+\end_inset
+
+, 
+\series default
+suggest the expected Insurance charges, keeping all the predictors 0, which
+ however in this scenario seems to be unfavourable.
+ (Since the intercept is statistically significant, and no such evidence
+ from literature was obtained, we sought to keep it.)
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Age
+\series default
+: 258.74, P-value < 
+\series bold
+
+\begin_inset Formula $2e^{-16}$
+\end_inset
+
+ 
+\series default
+(statistically significant at 5%)
+\series bold
+, 
+\series default
+suggest the expected increase in the insurance charges, when Age is increased
+ by 1 unit.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+BMI
+\series default
+: 339.71, P-value < 
+\series bold
+
+\begin_inset Formula $2e^{-16}$
+\end_inset
+
+ 
+\series default
+(statistically significant at 5%)
+\series bold
+, 
+\series default
+suggest the expected increase in the Insurance charges for an unit increase
+ in the BMI level of the patients.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Children
+\series default
+: 430.16, P-value = 0.00849 (statistically significant at 5%), suggest that
+ for an unit increase in the number of chidren undertaken, Insurance charges
+ increase by $430.16.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Smokeryes
+\series default
+: 24032.84, P-value < 
+\begin_inset Formula $2e^{-16}$
+\end_inset
+
+ (statistically significant at 5%), suggest that patients who are smokers,
+ pay $24,032.84 more in Insurance, as compared to Non-Smokers.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+RegionNorthwest
+\series default
+: -529.80, P-value = 0.34656 (statistically insignificant from 0 at 5%), suggest
+ that patients coming from Northwest region of the country are expected
+ to pay $529.80 less in insurance charges, as compared to those belonging
+ from Northeast.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+RegionSoutheast
+\series default
+: -1237.58, P-value = 0.02509 (statistically significant at 5%), tells that
+ patients coming from Southeast region of the country are expected to pay
+ $1,237.58 less in insurance charges, as compared to those belonging from
+ Northeast.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+RegionSouthwest
+\series default
+: -1153.16, P-value = 0.03735 (statistically significant at 5%), tells that
+ patients coming from Southwest region of the country are expected to pay
+ $1,153.16 less in insurance charges, as compared to those belonging from
+ Northeast.
+\end_layout
+
+\begin_layout Standard
+For Model 3, we again have the following Summary table, and its interpretations,
+ as follows,
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+d1=dat[1:937,] #Train 
+\end_layout
+
+\begin_layout Plain Layout
+
+d2=dat[938:1338,]  #test 
+\end_layout
+
+\begin_layout Plain Layout
+
+mod3=lm(charges~age+bmi+smoker,data=d1) 
+\end_layout
+
+\begin_layout Plain Layout
+
+summary(mod3) 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Multiple R-Squared
+\series default
+: 0.7568, i.e about 75.68% of the variability in the Insurance charges, was
+ explained by the model, nder training data set.
+ Additionally, the Adjusted R-squared, after adjusting the penalty due to
+ unnecessary variables, return that 75.6% of the variability was explained
+ by the model.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+F-Statistic: 967.8, P-value < 
+\begin_inset Formula $2.2e^{-16}$
+\end_inset
+
+
+\series default
+, suggest that the model was statistically significant at 5% level.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Intercept: -12027.57, P-value < 
+\begin_inset Formula $2e^{-16}$
+\end_inset
+
+, 
+\series default
+suggest the expected Insurance charges, keeping all the predictors 0, which
+ however in this scenario seems to be unfavourable.
+ (Since the intercept is statistically significant, and no such evidence
+ from literature was obtained, we sought to keep it.)
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Age
+\series default
+: 262.47, P-value < 
+\series bold
+
+\begin_inset Formula $2e^{-16}$
+\end_inset
+
+ 
+\series default
+(statistically significant at 5%)
+\series bold
+, 
+\series default
+suggest the expected increase in the insurance charges, when Age is increased
+ by 1 unit.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+BMI
+\series default
+: 324.07, P-value < 
+\series bold
+
+\begin_inset Formula $2e^{-16}$
+\end_inset
+
+ 
+\series default
+(statistically significant at 5%)
+\series bold
+, 
+\series default
+suggest the expected increase in the Insurance charges for an unit increase
+ in the BMI level of the patients.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Smokeryes
+\series default
+: 24001.36, P-value < 
+\begin_inset Formula $2e^{-16}$
+\end_inset
+
+ (statistically significant at 5%), suggest that patients who are smokers,
+ pay $24,001.36 more in Insurance, as compared to Non-Smokers.
+\end_layout
+
+\begin_layout Standard
+Now, we dive deep into further statistical analysis of our model, namely
+ to test the presence of 
+\series bold
+Heteroscedasticity
+\series default
+, 
+\series bold
+Autocorrelation
+\series default
+,and 
+\series bold
+Multicollinearity
+\series default
+.
+\end_layout
+
+\begin_layout Subsubsection*
+A) Test of Heteroscedasticity: 
+\end_layout
+
+\begin_layout Standard
+Here we test the presence of Heteroscedasticity, by the Goldfeld-Quandt
+ test, where we have omitted approximately 
+\begin_inset Formula $\frac{1}{3}^{rd}$
+\end_inset
+
+ of the central observations.
+ 
+\end_layout
+
+\begin_layout Standard
+We consider our hypothesis as 
+\begin_inset Formula $H_{0}:\sigma_{1i}^{*^{2}}=\sigma_{2i}^{*^{2}}$
+\end_inset
+
+ (Homoscedasticity); against 
+\begin_inset Formula $H_{1}:\sigma_{1i}^{*^{2}}<\sigma_{2i}^{*^{2}}$
+\end_inset
+
+ (Heteroscedasticity), for each of the models, 
+\begin_inset Formula $i=1(1)3.$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+We use R, to facilitate with our computation.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+print("Test of Heteroscedasticity for Model 1") 
+\end_layout
+
+\begin_layout Plain Layout
+
+gqtest(mod1) 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The above R output, lays down the following interpretation,
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+GQ
+\series default
+: The Goldfeld-Quandt Test statistic, which returned the value = 0.93124.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Degrees of Freedom
+\series default
+: Df1 = 460, Df2 = 459, these are the degrees of freedom used in the test
+ for both the groups.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+P-value
+\series default
+: 0.7773 (Statistically insignificant from 0 at 5%), which is large, i.e,
+ 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 0.05.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Alternative Hypothesis
+\series default
+: 
+\begin_inset Quotes eld
+\end_inset
+
+variance increases from segment 1 to 2
+\begin_inset Quotes erd
+\end_inset
+
+, the test assumes that the variance increases from segment 1, to segment
+ 2.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Conclusion
+\series default
+: Since the p-value 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 0.05, hence we fail to reject the null hypothesis, and assume that there
+ is 
+\series bold
+no Heteroscedasticity
+\series default
+ in the model.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+print("Test of Heteroscedasticity for Model 2") 
+\end_layout
+
+\begin_layout Plain Layout
+
+gqtest(mod2) 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The above R output, lays down the following interpretation,
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+GQ
+\series default
+: The Goldfeld-Quandt Test statistic, which returned the value = 0.94244.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Degrees of Freedom
+\series default
+: Df1 = 461, Df2 = 460, these are the degrees of freedom used in the test
+ for both the groups.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+P-value
+\series default
+: 0.7375 (Statistically insignificant from 0 at 5%), which is large, i.e,
+ 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 0.05.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Alternative Hypothesis
+\series default
+: 
+\begin_inset Quotes eld
+\end_inset
+
+variance increases from segment 1 to 2
+\begin_inset Quotes erd
+\end_inset
+
+, the test assumes that the variance increases from segment 1, to segment
+ 2.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Conclusion
+\series default
+: Since the p-value 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 0.05, hence we fail to reject the null hypothesis, and assume that there
+ is 
+\series bold
+no Heteroscedasticity
+\series default
+ in the model.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+print("Test of Heteroscedasticity for Model 3") 
+\end_layout
+
+\begin_layout Plain Layout
+
+gqtest(mod3) 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The above R output, lays down the following interpretation,
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+GQ
+\series default
+: The Goldfeld-Quandt Test statistic, which returned the value = 0.96772.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Degrees of Freedom
+\series default
+: Df1 = 465, Df2 = 464, these are the degrees of freedom used in the test
+ for both the groups.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+P-value
+\series default
+: 0.6381 (Statistically insignificant from 0 at 5%), which is large, i.e,
+ 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 0.05.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Alternative Hypothesis
+\series default
+: 
+\begin_inset Quotes eld
+\end_inset
+
+variance increases from segment 1 to 2
+\begin_inset Quotes erd
+\end_inset
+
+, the test assumes that the variance increases from segment 1, to segment
+ 2.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Conclusio
+\series default
+n: Since the p-value 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 0.05, hence we fail to reject the null hypothesis, and assume that there
+ is 
+\series bold
+no Heteroscedasticity
+\series default
+ in the model.
+\end_layout
+
+\begin_layout Subsubsection*
+B) Test of Autocorrelation:
+\end_layout
+
+\begin_layout Standard
+Here, we test the presence of Autocorrelation, using the Durbin-Watson Test.
+\end_layout
+
+\begin_layout Standard
+We consider our hypothesis as, 
+\begin_inset Formula $H_{0}:\rho_{i}=0$
+\end_inset
+
+ (No Autocorrelation) against, 
+\begin_inset Formula $H_{1}:\rho_{i}>0$
+\end_inset
+
+ (+ve Autocorrelation).
+\end_layout
+
+\begin_layout Standard
+We use R, to facilitate our computation,
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+print("Test of Autocorrelation for Model 1") 
+\end_layout
+
+\begin_layout Plain Layout
+
+dwtest(mod1) 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The above R output, lays down the following Interpretation,
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+DW
+\series default
+: The test statistic, returned by the Durbin-Watson test, yielding the value
+ of 2.0514.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+P-Value
+\series default
+: 0.7849 (Statistically insignificant from 0 at 5%), which is large, i.e,
+ 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 0.05.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Alternative Hypothesis
+\series default
+: 
+\begin_inset Quotes eld
+\end_inset
+
+true autocorrelation is greater than 0
+\begin_inset Quotes erd
+\end_inset
+
+, test assumes the presence of +ve Autocorrelation.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Conclusion
+\series default
+: Since the p-value 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 0.05, hence we fail to reject the null hypothesis, and assume that there
+ is 
+\series bold
+no Autocorrelation
+\series default
+ in the model.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+print("Test of Autocorrelation for Model 2") 
+\end_layout
+
+\begin_layout Plain Layout
+
+dwtest(mod2) 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The above R output, lays down the following Interpretation,
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+DW
+\series default
+: The test statistic, returned by the Durbin-Watson test, yielding the value
+ of 2.0514.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+P-Value
+\series default
+: 0.7843 (Statistically insignificant from 0 at 5%), which is large, i.e,
+ 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 0.05.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Alternative Hypothesis
+\series default
+: 
+\begin_inset Quotes eld
+\end_inset
+
+true autocorrelation is greater than 0
+\begin_inset Quotes erd
+\end_inset
+
+, test assumes the presence of +ve Autocorrelation.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Conclusion
+\series default
+: Since the p-value 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 0.05, hence we fail to reject the null hypothesis, and assume that there
+ is 
+\series bold
+no Autocorrelation
+\series default
+ in the model.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+print("Test of Autocorrelation for Model 3") 
+\end_layout
+
+\begin_layout Plain Layout
+
+dwtest(mod3) 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The above R output, lays down the following Interpretation,
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+DW
+\series default
+: The test statistic, returned by the Durbin-Watson test, yielding the value
+ of 2.0458.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+P-Value
+\series default
+: 0.758 (Statistically insignificant from 0 at 5%), which is large, i.e, 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 0.05.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Alternative Hypothesis
+\series default
+: 
+\begin_inset Quotes eld
+\end_inset
+
+true autocorrelation is greater than 0
+\begin_inset Quotes erd
+\end_inset
+
+, test assumes the presence of +ve Autocorrelation.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Conclusion
+\series default
+: Since the p-value 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 0.05, hence we fail to reject the null hypothesis, and assume that there
+ is 
+\series bold
+no Autocorrelation
+\series default
+ in the model.
+\end_layout
+
+\begin_layout Subsubsection*
+C) Test of Multicollinearity:
+\end_layout
+
+\begin_layout Standard
+We shall try to detect Multicollinearity, using both Variance Inflation
+ Factor, as well as Condition Index number.
+ 
+\end_layout
+
+\begin_layout Standard
+Using the thumb rule, 
+\begin_inset Formula $VIF_{j}>10,$
+\end_inset
+
+ for any j and/or CI number > 20, we will suspect Multicollinearity.
+ The entire computation will be facilitated using R.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+print("Test of Multicollinearity for Model 1") 
+\end_layout
+
+\begin_layout Plain Layout
+
+ols_coll_diag(mod1) 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Since all the VIF < 10, and CI number < 20, we do not suspect Multicollinearity
+ in the Model 1.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+print("Test of Multicollinearity for Model 2") 
+\end_layout
+
+\begin_layout Plain Layout
+
+ols_coll_diag(mod2) 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Since all the VIF < 10, and CI number < 20, we do not suspect Multicollinearity
+ in the Model 2.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+print("Test of Multicollinearity for Model 3") 
+\end_layout
+
+\begin_layout Plain Layout
+
+ols_coll_diag(mod3) 
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Since all the VIF < 10, and CI number < 20, we do not suspect Multicollinearity
+ in the Model 3.
+\end_layout
+
+\begin_layout Standard
+Since, all the three models are free from Heteroscedasticity, Autocorrelation,
+ and Multicollinearity, we move on with our predictions, using the Test
+ Data and see how efficiently did our model fit the test data data by evaluating
+ the metrices, such as RMSE, MAE and R-Squared on test data.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+print(
+\begin_inset Quotes eld
+\end_inset
+
+Test Performance of Model 1:
+\begin_inset Quotes eld
+\end_inset
+
+)
+\end_layout
+
+\begin_layout Plain Layout
+
+pred1=predict(mod1,newdata=d2) 
+\end_layout
+
+\begin_layout Plain Layout
+
+p1=postResample(pred = pred1, obs = d2$charges) 
+\end_layout
+
+\begin_layout Plain Layout
+
+p1
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+From the performance of Model 1, on test data we find that,
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+RMSE
+\series default
+ (Root Mean Square Error): 6395 (approx.), i.e, on an average the insurance
+ charges are off by about $6,395 in square error terms.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+MAE
+\series default
+ (Mean Absolute Error): 4399 (approx.), i.e, on an average the predicted insurance
+ charges differ from the actual ones, by $4,399.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+R-Squared
+\series default
+: 0.7295, our model has been able to explain about 72.95% of the variability
+ of Insurance Charges in the test data, suggesting good predictive power.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+print(
+\begin_inset Quotes eld
+\end_inset
+
+Test Performance of Model 2:
+\begin_inset Quotes eld
+\end_inset
+
+)
+\end_layout
+
+\begin_layout Plain Layout
+
+pred2=predict(mod2,newdata=d2) 
+\end_layout
+
+\begin_layout Plain Layout
+
+p2=postResample(pred = pred2, obs = d2$charges) 
+\end_layout
+
+\begin_layout Plain Layout
+
+p2
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+From the performance of Model 2, on test data we find that,
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+RMSE
+\series default
+ (Root Mean Square Error): 6384 (approx.), i.e, on an average the insurance
+ charges are off by about $6,384 in square error terms.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+MAE
+\series default
+ (Mean Absolute Error): 4400 (approx.), i.e, on an average the predicted insurance
+ charges differ from the actual ones, by $4,400.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+R-Squared
+\series default
+: 0.73, our model has been able to explain about 73% of the variability of
+ Insurance Charges in the test data, suggesting good predictive power.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+print(
+\begin_inset Quotes eld
+\end_inset
+
+Test Performance of Model 3:
+\begin_inset Quotes eld
+\end_inset
+
+)
+\end_layout
+
+\begin_layout Plain Layout
+
+pred3=predict(mod3,newdata=d2) 
+\end_layout
+
+\begin_layout Plain Layout
+
+p3=postResample(pred = pred3, obs = d2$charges) 
+\end_layout
+
+\begin_layout Plain Layout
+
+p3
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+From the performance of Model 2, on test data we find that,
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+RMSE 
+\series default
+(Root Mean Square Error): 6420 (approx.), i.e, on an average the insurance
+ charges are off by about $6,420 in square error terms.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+MAE
+\series default
+ (Mean Absolute Error): 4460 (approx.), i.e, on an average the predicted insurance
+ charges differ from the actual ones, by $4,460.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+R-Squared
+\series default
+: 0.7277, our model has been able to explain about 72.77% of the variability
+ of Insurance Charges in the test data, suggesting good predictive power.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Let us also try to visualize the performance of each of the model on the
+ test data set, by a Caliberation Plot as follows,
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=FALSE,fig.height=5,fig.width=7>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+data_long <- data.frame(   
+\end_layout
+
+\begin_layout Plain Layout
+
+					observed = rep(d2$charges, 3),   
+\end_layout
+
+\begin_layout Plain Layout
+
+					predicted = c(pred1, pred2,pred3),   
+\end_layout
+
+\begin_layout Plain Layout
+
+					model = factor(rep(c("Model 1", "Model 2","Model 3"), each = 1)) 
+\end_layout
+
+\begin_layout Plain Layout
+
+)
+\end_layout
+
+\begin_layout Plain Layout
+
+# Create a calibration plot of Observed vs Predicted with a 45-degree reference
+ line 
+\end_layout
+
+\begin_layout Plain Layout
+
+ggplot(data_long, aes(x = predicted, y = observed, color = model)) +   
+\end_layout
+
+\begin_layout Plain Layout
+
+	geom_point(alpha = 0.6) +   
+\end_layout
+
+\begin_layout Plain Layout
+
+	geom_smooth(method = "loess", se = FALSE) +   
+\end_layout
+
+\begin_layout Plain Layout
+
+	geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "black")
+ +   
+\end_layout
+
+\begin_layout Plain Layout
+
+	labs(     
+\end_layout
+
+\begin_layout Plain Layout
+
+		title = "Calibration Plot with Multiple Prediction Models",
+\end_layout
+
+\begin_layout Plain Layout
+
+	    x = "Predicted Value",
+\end_layout
+
+\begin_layout Plain Layout
+
+	    y = "Observed Value", 
+\end_layout
+
+\begin_layout Plain Layout
+
+	   color = "Prediction Model"   
+\end_layout
+
+\begin_layout Plain Layout
+
+		)  
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Key Takeaway
+\series default
+: We see that the caliberation curve for three models are similar and have
+ caliberation curve lying very close to the 45-degree straight line, showing
+ strong agreement between the predicted and observed values, of course with
+ some deviations and outliers.
+\end_layout
+
+\begin_layout Subsubsection*
+Parsimonious Model:
+\end_layout
+
+\begin_layout Itemize
+From the caliberation plot, evidently all the three model are equally favourable
+, as they all show strong agreement between Observed and Predicted responses,
+\end_layout
+
+\begin_layout Itemize
+However, despite the three model expaining similar amount of variability
+ in the test data, for Insurance Charges, Model 1 (Full Model), contains
+ an insgificant variable - Sex, which reduces the precision of the coefficient
+ estimates, by increasing their standared errors.
+\end_layout
+
+\begin_layout Standard
+This claim is supported below, by the Wilcoxon Rank test,
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+<<comment=NA,echo=F,message=TRUE>>=
+\end_layout
+
+\begin_layout Plain Layout
+
+wilcox.test(charges~sex)
+\end_layout
+
+\begin_layout Plain Layout
+
+@
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Since the p-value 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 0.05, we fail to reject Null hypothesis, and hence have no evidence if the
+ distribution of the charges under two sex are different.
+\end_layout
+
+\begin_layout Itemize
+And the Model 3, does not account for some important factors as Number of
+ Children, and Regions, which are related to the response variable,and additiona
+lly have very high values of RMSE and MAE.
+\end_layout
+
+\begin_layout Standard
+Hence, we, supposedly, have out parsimonious model as,
+\begin_inset Formula 
+\[
+Charges=\beta_{0}+\beta_{1}\times Age+\beta_{2}\times BMI+\beta_{3}\times Children+\beta_{4}\times Smoker+\beta_{5}\times Region+\epsilon
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document
